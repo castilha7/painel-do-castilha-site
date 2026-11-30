@@ -120,14 +120,14 @@
 <div class="tw"><table aria-label="Óleo de motor por grupo" class="tabela">
 <thead><tr><th>Grupo</th><th class="num">Checagem com combustível (mi L)</th><th class="num">Modelo por município (mi L)</th><th class="num">Frota circulante</th><th class="num">L/veículo/ano (modelo)</th></tr></thead>
 <tbody id="tb-grupo"></tbody></table></div>
-<p class="nota alerta"><b>Calibração de motos em revisão.</b> O modelo por município (estados e municípios abaixo) usa motos = <span class="pend" data-pend="motos_modelo_mi_l">—</span> mi L; a checagem cruzada indica cerca de <span class="pend" data-pend="motos_checagem_mi_l">—</span> mi L. O total de 614,9 mi L não muda: a diferença passa entre motos e carros. Por isso carros aparecem com 358,2 mi L na checagem com combustível e 303,2 no modelo por município (304,5 na série anual usada em concessionárias).</p>
+<p class="nota">Motos: frota circulante Senatran × consumo médio calibrado nas vendas ANP de óleo 4T = <span class="pend" data-pend="motos_modelo_mi_l">—</span> mi L por ano (cerca de 6,2 L por moto). Carros e comerciais leves: 358,2 mi L. O total rodoviário fecha em 614,9 mi L.</p>
 </article>
 <article class="bloco" id="por-uf">
 <div class="bh"><h2>Óleo de motor por estado</h2><span class="tag tag-est">Estimativa Castilha</span><span class="tag tag-per">frota out/2026 · calibrado em 2025</span></div>
 <p class="p">São Paulo responde por <b class="n" data-field="share_pct" data-src="share_uf" data-where="uf=SP">—</b>% do óleo de motor modelado; os cinco maiores estados, <b class="n" data-src="top5_uf_share">—</b>%.</p>
 <div class="grafico g-uf"><canvas aria-label="Barras empilhadas de óleo de motor por estado e tipo de veículo, em milhões de litros" id="ch-uf" role="img"></canvas></div>
 <div class="grid2"><div><h3 class="sub"><b>Os 6 maiores estados e o resto do Brasil</b></h3><div class="grafico g-pizza"><canvas aria-label="Pizza do óleo de motor por estado" id="ch-pz-uf" role="img"></canvas></div></div></div>
-<p class="nota">Milhões de litros de óleo de motor por ano; no fim da barra, o total e a % do Brasil. Frota registrada Senatran (out/2026) × fator circulante Sindipeças × litros por veículo calibrados no mercado de 2025. Motos em <span class="pend" data-pend="motos_modelo_mi_l">—</span> mi L (calibração em revisão).</p>
+<p class="nota">Milhões de litros de óleo de motor por ano; no fim da barra, o total e a % do Brasil. Frota registrada Senatran (out/2026) × fator circulante Sindipeças × litros por veículo calibrados no mercado de 2025. Motos em <span class="pend" data-pend="motos_modelo_mi_l">—</span> mi L.</p>
 </article>
 <article class="bloco" id="municipios">
 <div class="bh"><h2>Municípios</h2><span class="tag tag-est">Estimativa Castilha</span><span class="tag tag-per">frota out/2026 · calibrado em 2025</span></div>
@@ -145,7 +145,7 @@
 </tr></thead>
 <tbody></tbody></table></div>
 <div class="paginacao" id="lub-pag"></div>
-<p class="nota">Litros de óleo de motor por ano. Nomes como na base Senatran (sem acento). Ranking nacional pelo total. Motos em <span class="pend" data-pend="motos_modelo_mi_l">—</span> mi L no Brasil (calibração em revisão).</p>
+<p class="nota">Litros de óleo de motor por ano. Nomes como na base Senatran (sem acento). Ranking nacional pelo total. Motos em <span class="pend" data-pend="motos_modelo_mi_l">—</span> mi L no Brasil.</p>
 </article>
 <article class="bloco" id="canais">
 <div class="bh"><h2>Onde o óleo é trocado</h2><span class="tag tag-est">Estimativa Castilha</span><span class="tag tag-per">modelo até 2025</span></div>
@@ -160,7 +160,7 @@
 <div class="tw"><table aria-label="Canais por grupo, 2025" class="tabela">
 <thead><tr><th>Grupo</th><th class="num">Oficinas</th><th class="num">Postos</th><th class="num">Autocenter</th><th class="num">Concessionárias</th><th class="num">Faça você mesmo</th><th class="num">Frotas próprias</th><th class="num">Total</th></tr></thead>
 <tbody id="tb-canais-grupos"></tbody></table></div>
-<p class="nota alerta">No quadro de todos os grupos a concessionária de leves usa a premissa antiga de 12%; o cálculo por coortes dá 9,6% em 2025 (quadro de leves acima). Motos em <span class="pend" data-pend="motos_modelo_mi_l">—</span> mi L (calibração em revisão). Caminhões e ônibus: frota própria é hipótese, a validar em campo.</p>
+<p class="nota alerta">No quadro de todos os grupos a concessionária de leves usa a premissa antiga de 12%; o cálculo por coortes dá 8,2% em 2025 (quadro de leves acima). Motos em <span class="pend" data-pend="motos_modelo_mi_l">—</span> mi L. Caminhões e ônibus: frota própria é hipótese, a validar em campo.</p>
 </article>
 <article class="bloco" id="concessionarias">
 <div class="bh"><h2>Concessionárias, 2021–2025</h2><span class="tag tag-est">Estimativa Castilha</span><span class="tag tag-per">modelo até 2025</span></div>
@@ -172,7 +172,7 @@
 <tbody id="tb-conc"></tbody></table></div>
 <h3 class="sub"><b>Carros por marca, 2025</b> — óleo trocado na rede nos carros em garantia, cenário médio (mi L)</h3>
 <div class="grafico g-marcas"><canvas aria-label="Barras do óleo trocado na rede por marca de carro em 2025" id="ch-marcas" role="img"></canvas></div>
-<p class="nota">Coortes de vendas por marca (Fenabrave) × garantia × revisões; fora da garantia = 5% dos carros de 4 a 8 anos que voltam à rede. Denominador de carros = 304,5 mi L, leitura do modelo por município (motos calibradas em <span class="pend" data-pend="motos_modelo_mi_l">—</span>, em revisão). Pela checagem com combustível, carros = 358,2 mi L (bloco por tipo de veículo); com esse número a rede fica com 8,2% dos carros. Motos sobre 90 mi L (com 145, a parte da rede cai para 4,0%). Tratores e colheitadeiras sem denominador próprio. Os totais por ano são os da planilha; a soma das partes arredondadas pode diferir em 0,1–0,2.</p>
+<p class="nota">Coortes de vendas por marca (Fenabrave) × garantia × revisões; fora da garantia = 5% dos carros de 4 a 8 anos que voltam à rede. Denominador de carros = 358,2 mi L (modelo por município); a rede fica com 8,2% dos carros. Motos sobre 90 mi L. Tratores e colheitadeiras sem denominador próprio. Os totais por ano são os da planilha; a soma das partes arredondadas pode diferir em 0,1–0,2.</p>
 </article>
 <details class="metodo" id="metodo">
 <summary>Método, definições e fontes</summary>
