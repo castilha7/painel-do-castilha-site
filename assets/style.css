@@ -138,3 +138,10 @@ main{display:block}
   body{background:#fff}.abas,.subnav,.paginacao,.ctrl{display:none}
   .painel-aba{display:flex!important}.painel-aba+.painel-aba{break-before:page}
 }
+/* planos, pizzas e bloqueios */
+.g-pizza{height:260px}.g-top{height:300px;margin-bottom:12px}
+.selo-plano{display:inline-block;background:var(--laranja,#E07A1F);color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-right:12px}
+.aba-bloqueada{opacity:.75}.aba-bloqueada::after{content:" 🔒";font-size:.85em}
+.upsell{border:2px dashed var(--laranja,#E07A1F);background:#FFF8F1;text-align:left}
+.upsell .eyebrow{color:var(--laranja,#E07A1F);font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.06em;margin:0 0 4px}
+.upsell .botao{display:inline-block;width:auto;max-width:max-content;margin-top:8px}

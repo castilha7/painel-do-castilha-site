@@ -9,7 +9,7 @@
     var h = location.hostname;
     return location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' || h === '[::1]';
   }
-  var liberado = !CFG.EXIGIR_AREA_DE_MEMBROS || dentroDeIframe() || acessoLocal();
+  var liberado = (!CFG.EXIGIR_AREA_DE_MEMBROS || dentroDeIframe() || acessoLocal()) && !!document.getElementById('painel');
   var mail = CFG.CONTATO || 'castilha@asap-deal.com';
   if (!liberado) {
     var b = document.getElementById('bloqueio');
@@ -24,6 +24,9 @@
   document.querySelectorAll('.site-url').forEach(function (s) { s.textContent = String(CFG.SITE_URL || '').replace(/^https?:\/\//, ''); });
   // links externos dentro do iframe abrem fora dele
   document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) { a.target = '_top'; });
+  document.querySelectorAll('a.upgrade').forEach(function (a) { a.href = CFG.URL_UPGRADE || CFG.URL_VENDA || '#'; a.target = '_top'; });
+  // submenu: some com os atalhos de blocos que não estão neste plano
+  document.querySelectorAll('.subnav a').forEach(function (a) { if (!document.getElementById(a.getAttribute('href').slice(1))) a.remove(); });
 
   // ---------- 2. Formatação pt-BR ----------
   var nfCache = {};
@@ -43,6 +46,7 @@
     if (b.cols) B[k] = b.data.map(function (r) { var o = {}; b.cols.forEach(function (c, i) { o[c] = r[i]; }); return o; });
     else B[k] = b.rows;
   });
+  if (typeof Proxy === 'function') B = new Proxy(B, { get: function (o, k) { return k in o ? o[k] : []; } });
   function linha(base, campo, valor) { return (B[base] || []).find(function (r) { return String(r[campo]) === String(valor); }); }
 
   // Números PENDENTE DECISÃO THIAGO (ver data/dados.js)
@@ -155,9 +159,20 @@
     [{ k: 'uf' }, { k: 'total', num: 1, f: n1 }, { k: 'diesel', num: 1, f: n1 }, { k: 'gasolina_c', num: 1, f: n1 }, { k: 'etanol', num: 1, f: n1 }, { k: 'valor_rs_bi', num: 1, f: function (v) { return fmt(v, 2); } }, { k: 'fator_otto', num: 1, f: function (v) { return fmt(v, 3); } }, { k: 'fator_diesel', num: 1, f: function (v) { return fmt(v, 3); } }]);
 
   // ---------- 6. Tabelas de municípios: busca, filtro, ordenação, paginação ----------
+  var TEM_DDD = (B.municipios[0] || B.comb_municipios[0] || {}).ddd !== undefined;
+  var topPendente = {};
+  function topCidades(id, rows, campo, div, un, cor, st) { topPendente[id] = [rows, campo, div, un, cor, st]; if (window.__desenharTop) window.__desenharTop(id); }
   function tabelaMunicipios(o) {
+    if (!document.getElementById(o.tabela)) return;
     var linhas = B[o.base].map(function (r) { return Object.assign({ _q: norm(r.municipio) }, r); });
-    var st = { uf: '', q: '', col: 'ranking', asc: true, pag: 0 };
+    var st = { uf: '', ddd: '', q: '', col: 'ranking', asc: true, pag: 0 };
+    var selDdd = o.ddd && document.getElementById(o.ddd);
+    if (selDdd) {
+      var ddds = Array.from(new Set(linhas.map(function (r) { return r.ddd; }).filter(function (d) { return d != null; }))).sort(function (a, b) { return a - b; });
+      selDdd.replaceChildren(new Option('Todos os DDDs', ''));
+      ddds.forEach(function (d) { selDdd.appendChild(new Option('DDD ' + d, String(d))); });
+      selDdd.addEventListener('change', function () { st.ddd = selDdd.value; st.pag = 0; filtrar(); });
+    }
     var POR_PAG = 50;
     var sel = document.getElementById(o.sel), inp = document.getElementById(o.busca);
     var tab = document.getElementById(o.tabela), tb = tab.querySelector('tbody');
@@ -168,7 +183,10 @@
     var filtradas = [];
     function filtrar() {
       var q = norm(st.q);
-      filtradas = linhas.filter(function (r) { return (!st.uf || r.uf === st.uf) && (!q || r._q.indexOf(q) >= 0); });
+      var soDdd = selDdd && /^\d{2}$/.test(q) ? +q : null; // digitar 11 na busca = DDD 11
+      filtradas = linhas.filter(function (r) {
+        return (!st.uf || r.uf === st.uf) && (!st.ddd || String(r.ddd) === st.ddd) && (!q || (soDdd != null ? r.ddd === soDdd : r._q.indexOf(q) >= 0));
+      });
       var c = st.col, tipo = (tab.querySelector('th[data-col="' + c + '"]') || {}).dataset || {}, dir = st.asc ? 1 : -1;
       filtradas.sort(function (a, b) {
         var x = a[c], y = b[c];
@@ -178,6 +196,7 @@
       });
       st.pag = Math.min(st.pag, Math.max(0, Math.ceil(filtradas.length / POR_PAG) - 1));
       desenhar();
+      if (o.aoFiltrar) o.aoFiltrar(filtradas, st);
     }
     function desenhar() {
       var ini = st.pag * POR_PAG, pedaco = filtradas.slice(ini, ini + POR_PAG);
@@ -224,14 +243,16 @@
     filtrar();
   }
   tabelaMunicipios({
-    base: 'municipios', sel: 'lub-uf', busca: 'lub-q', tabela: 'tab-lub-mun', contagem: 'lub-count', paginacao: 'lub-pag',
-    colunas: function (r) { return [[n0(r.ranking), 'num'], [r.municipio], [r.uf], [n0(r.total_l), 'num'], [n0(r.leves_l), 'num'], [n0(r.motos_l), 'num'], [n0(r.caminhoes_l), 'num'], [n0(r.onibus_l), 'num']]; }
+    base: 'municipios', sel: 'lub-uf', ddd: 'lub-ddd', busca: 'lub-q', tabela: 'tab-lub-mun', contagem: 'lub-count', paginacao: 'lub-pag',
+    aoFiltrar: function (rows, st) { topCidades('ch-top-mun', rows, 'total_l', 1e6, 'mi L', 'c1', st); },
+    colunas: function (r) { return [[n0(r.ranking), 'num'], [r.municipio], [r.uf]].concat(TEM_DDD ? [[r.ddd == null ? '—' : String(r.ddd), 'num']] : []).concat([[n0(r.total_l), 'num'], [n0(r.leves_l), 'num'], [n0(r.motos_l), 'num'], [n0(r.caminhoes_l), 'num'], [n0(r.onibus_l), 'num']]); }
   });
   tabelaMunicipios({
-    base: 'comb_municipios', sel: 'comb-uf-sel', busca: 'comb-q', tabela: 'tab-comb-mun', contagem: 'comb-count', paginacao: 'comb-pag',
+    base: 'comb_municipios', sel: 'comb-uf-sel', ddd: 'comb-ddd', busca: 'comb-q', tabela: 'tab-comb-mun', contagem: 'comb-count', paginacao: 'comb-pag',
+    aoFiltrar: function (rows, st) { topCidades('ch-top-comb', rows, 'total', 1, 'm³', 'c2', st); },
     colunas: function (r) {
-      return [[n0(r.ranking), 'num'], [r.municipio], [r.uf], [n0(r.gasolina), 'num'], [n0(r.etanol), 'num'], [n0(r.diesel), 'num'], [n0(r.total), 'num'], [n1(r.valor_rs_mi), 'num'],
-        [r.realizado == null ? 'aguardando' : n0(r.realizado), 'num pend'], ['—', 'num pend']];
+      return [[n0(r.ranking), 'num'], [r.municipio], [r.uf]].concat(TEM_DDD ? [[r.ddd == null ? '—' : String(r.ddd), 'num']] : []).concat([[n0(r.gasolina), 'num'], [n0(r.etanol), 'num'], [n0(r.diesel), 'num'], [n0(r.total), 'num'], [n1(r.valor_rs_mi), 'num'],
+        [r.realizado == null ? 'aguardando' : n0(r.realizado), 'num pend'], ['—', 'num pend']]);
     }
   });
 
@@ -288,6 +309,7 @@
 
   // Linhas com o último ponto (2026 anualizado) vazado e tracejado
   function linhas(id, o) {
+    if (!document.getElementById(id)) return null;
     var rows = o.rows, idxAnual = o.anual ? rows.findIndex(o.anual) : -1;
     return new Chart(document.getElementById(id), {
       type: 'line',
@@ -323,6 +345,7 @@
 
   // Barras horizontais (simples ou empilhadas)
   function barrasH(id, o) {
+    if (!document.getElementById(id)) return null;
     ROT[id] = { texto: o.rotulo ? function (i) { return o.rotulo(o.rows[i]); } : null, empilhado: !!o.empilhado, dataset: o.rotuloDataset };
     return new Chart(document.getElementById(id), {
       type: 'bar',
@@ -354,9 +377,51 @@
     });
   }
 
+  function seTem(id, fn) { if (document.getElementById(id)) { try { fn(); } catch (e) { console.error(id, e); } } }
+  var PALETA = [C.c1, C.c2, C.c3, C.c4, C.c5, C.c6, '#B8C2CF', '#3E7C8A'];
+  function pizza(id, pares, un, dec) {
+    if (!temChart) return;
+    pares = pares.filter(function (p) { return p[1] != null && p[1] > 0; });
+    var tot = pares.reduce(function (s, p) { return s + p[1]; }, 0);
+    ROT[id] = null;
+    return new Chart(document.getElementById(id), {
+      type: 'doughnut',
+      data: { labels: pares.map(function (p) { return p[0]; }), datasets: [{ data: pares.map(function (p) { return p[1]; }), backgroundColor: PALETA.slice(0, pares.length), borderColor: '#fff', borderWidth: 2 }] },
+      options: {
+        cutout: '58%',
+        plugins: {
+          legend: { position: 'right', align: 'center', labels: { generateLabels: function (ch) {
+            return ch.data.labels.map(function (l, i) { return { text: l + ' · ' + fmt(pares[i][1] / tot * 100, 0) + '%', fillStyle: PALETA[i], strokeStyle: PALETA[i], index: i }; });
+          } } },
+          tooltip: { callbacks: { label: function (c) { return ' ' + fmt(c.raw, dec == null ? 1 : dec) + un + ' · ' + fmt(c.raw / tot * 100, 1) + '%'; } } }
+        }
+      }
+    });
+  }
+  var topCharts = {};
+  window.__desenharTop = function (id) {
+    var a = topPendente[id]; if (!a || !temChart || !document.getElementById(id)) return;
+    var sec = document.getElementById(id).closest('.painel-aba'); if (sec && sec.hidden) return;
+    var rows = a[0].slice().sort(function (x, y) { return (y[a[1]] || 0) - (x[a[1]] || 0); }).slice(0, 10).map(function (r) { return { nome: r.municipio + ' (' + r.uf + ')', v: r[a[1]] / a[2] }; });
+    var st = a[5], tit = document.getElementById(id + '-tit');
+    if (tit) tit.textContent = 'As 10 maiores' + (st.uf ? ' de ' + st.uf : '') + (st.ddd ? ' no DDD ' + st.ddd : '') + (st.q && !st.uf && !st.ddd ? ' da busca' : '');
+    if (topCharts[id]) topCharts[id].destroy();
+    topCharts[id] = barrasH(id, { rows: rows, label: 'nome', folga: 70, series: [{ key: 'v', label: '', cor: C[a[4]] }], rotulo: function (r) { return fmt(r.v, a[2] === 1 ? 0 : 1) + ' ' + a[3]; }, tip: function (v) { return fmt(v, a[2] === 1 ? 0 : 1) + ' ' + a[3]; } });
+  };
+
   var graficos = {
     lubrificantes: function () {
       var serie = B.serie_mercado;
+      seTem('ch-pz-parcial', function () {
+        var ids = { oleo_motor: 'Óleo de motor', hidraulicos: 'Hidráulicos', transmissao: 'Transmissão e engrenagens', industriais: 'Industriais e especiais', graxas: 'Graxas e parafinas', outros: 'Outros acabados' };
+        pizza('ch-pz-parcial', Object.keys(ids).map(function (k) { return [ids[k], (linha('parcial_2026', 'id', k) || {}).v2026]; }), ' mi L');
+      });
+      seTem('ch-var-grupo', function () {
+        var vm = {}; B.var_2026.forEach(function (r) { vm[r.id] = r.var_pct; });
+        var nomes = { motos_4t: 'Motos 4T', graxas: 'Graxas', transmissao: 'Transmissão', oleo_motor: 'Óleo de motor', lub_sem_basicos: 'Acabado total', outros: 'Outros', diesel_motor: 'Motor diesel', hidraulicos: 'Hidráulicos', industriais: 'Industriais', basicos: 'Básicos' };
+        var rows = Object.keys(nomes).map(function (k) { return { nome: nomes[k], v: vm[k] }; }).filter(function (r) { return r.v != null; }).sort(function (a, b) { return b.v - a.v; });
+        barrasH('ch-var-grupo', { rows: rows, label: 'nome', folga: 50, series: [{ key: 'v', label: '', cor: rows.map(function (r) { return r.v >= 0 ? C.c1 : C.c2; }) }], rotulo: function (r) { return sgn(r.v, 1) + '%'; }, tip: function (v) { return sgn(v, 1) + '% vs jan–out 2025'; } });
+      });
       linhas('ch-serie', {
         rows: serie, x: 'ano', anual: function (r) { return r.anualizado; }, yMin: 800,
         rotuloX: function (r) { return r.ano === 2026 ? '2026*' : String(r.ano); }, titulo: function (r) { return r.periodo; },
@@ -393,8 +458,15 @@
         depois: function (r) { return ['% do Brasil: ' + fmt(sh[r.uf], 1) + '%']; }
       });
       var nomes = [['oficinas', 'Oficinas independentes'], ['postos', 'Postos de combustível'], ['autocenter', 'Autocenter / troca rápida'], ['concessionarias', 'Concessionárias'], ['faca_voce_mesmo', 'Faça você mesmo'], ['frotas', 'Frotas c/ manutenção própria']];
+      seTem('ch-pz-grupo', function () { pizza('ch-pz-grupo', g.map(function (r) { return [r.grupo, r.afiado_mi_l]; }), ' mi L'); });
+      seTem('ch-pz-uf', function () {
+        var o = ufs.slice(0, 6).map(function (r) { return [r.uf, r.total]; }); o.push(['Demais estados', ufs.slice(6).reduce(function (s, r) { return s + r.total; }, 0)]);
+        pizza('ch-pz-uf', o, ' mi L');
+      });
+      if (!document.getElementById('ch-canais')) return;
       var l25 = linha('canais_leves', 'ano', 2025);
       var canais = nomes.map(function (n) { return { canal: n[1], key: n[0], v: l25[n[0]] }; }).sort(function (a, b) { return b.v - a.v; });
+      seTem('ch-pz-canais', function () { pizza('ch-pz-canais', canais.map(function (r) { return [r.canal, r.v]; }), ' mi L'); });
       barrasH('ch-canais', {
         rows: canais, label: 'canal', folga: 110,
         series: [{ key: 'v', label: '', cor: canais.map(function (r) { return r.key === 'concessionarias' ? C.c2 : C.c1; }) }],
@@ -441,6 +513,7 @@
     },
 
     combustiveis: function () {
+      seTem('ch-pz-comb', function () { var a = linha('comb_serie', 'id', '2025'); pizza('ch-pz-comb', [['Diesel B', a.diesel], ['Gasolina C', a.gasolina_c], ['Etanol hidratado', a.etanol]], ' mil m³', 0); });
       var cs = B.comb_serie.filter(function (r) { return r.tipo_periodo !== 'parcial até ago'; });
       linhas('ch-comb-serie', {
         rows: cs, x: 'ano', anual: function (r) { return r.tipo_periodo === 'anualizado'; }, yMin: 0,
@@ -480,6 +553,12 @@
     },
 
     manutencao: function () {
+      seTem('ch-pz-manut', function () {
+        var r = B.manutencao_produtos.filter(function (x) { return x.produto !== 'Total geral'; }).sort(function (a, b) { return b.rs_mi_2025 - a.rs_mi_2025; });
+        var o = r.slice(0, 6).map(function (x) { return [x.produto.replace(' (câmbio automático)', '').replace(' (pesados)', ' pesados'), x.rs_mi_2025]; });
+        o.push(['Demais itens', r.slice(6).reduce(function (s, x) { return s + x.rs_mi_2025; }, 0)]);
+        pizza('ch-pz-manut', o, ' R$ mi', 0);
+      });
       var curto = function (p) { return p.replace(' (câmbio automático)', '').replace(' (pesados)', ' pesados'); };
       var rows = B.manutencao_produtos.filter(function (r) { return r.produto !== 'Total geral'; }).sort(function (a, b) { return b.rs_mi_2025 - a.rs_mi_2025; })
         .map(function (r) { return Object.assign({ nome: curto(r.produto), faixa: [r.rs_mi_baixo, r.rs_mi_alto] }, r); });
@@ -504,6 +583,7 @@
       desenhadas[id] = true;
       try { graficos[id](); } catch (e) { console.error('Erro ao desenhar gráficos de ' + id, e); }
     }
+    Object.keys(topPendente).forEach(function (k) { window.__desenharTop(k); });
     if (rolar) window.scrollTo(0, 0);
   }
   document.querySelectorAll('.aba').forEach(function (b) {

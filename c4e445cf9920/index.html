@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex, nofollow" name="robots"/>
+<meta content="strict-origin-when-cross-origin" name="referrer"/>
+<title>Painel do Castilha — Lubrificantes, Combustíveis e Manutenção</title>
+<link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="../assets/style.css" rel="stylesheet"/>
+<script src="../assets/config.js"></script>
+</head>
+<body data-plano="corporate">
+<div class="bloqueio" hidden="" id="bloqueio">
+<div class="bloqueio-caixa">
+<p class="eyebrow">Painel do Castilha</p>
+<h1>Acesso exclusivo para assinantes</h1>
+<p>Entre pela área de membros para ver o painel completo.</p>
+<p class="bloqueio-frase">Quem tem o número, tem a conversa.</p>
+<a class="botao" href="#" id="bloqueio-venda" rel="noopener" target="_top">Quero assinar</a>
+<p class="bloqueio-contato">Já é assinante? Acesse pela área de membros da plataforma. Dúvidas: <a href="#" id="bloqueio-mail"></a></p>
+</div>
+</div>
+<div class="pc" hidden="" id="painel">
+<header class="topo">
+<div class="topo-linha">
+<p class="marca">Painel do <span>Castilha</span></p>
+<span class="selo-plano">Plano Corporate</span><p class="atualizado">Dados atualizados em <b id="data-atualizacao">—</b></p>
+</div>
+<h1 class="titulo">Lubrificantes, combustíveis e manutenção no Brasil</h1>
+<ul aria-label="Tipos de dado" class="legenda-fontes">
+<li>Cada número diz de onde vem:</li>
+<li><span class="tag tag-pub">Dado público</span></li>
+<li><span class="tag tag-est">Estimativa Castilha</span></li>
+</ul>
+<nav aria-label="Seções do painel" class="abas" role="tablist">
+<button aria-controls="lubrificantes" aria-selected="true" class="aba" data-aba="lubrificantes" id="aba-lubrificantes" role="tab" type="button">Lubrificantes</button>
+<button aria-controls="combustiveis" aria-selected="false" class="aba" data-aba="combustiveis" id="aba-combustiveis" role="tab" type="button">Combustíveis</button>
+<button aria-controls="manutencao" aria-selected="false" class="aba" data-aba="manutencao" id="aba-manutencao" role="tab" type="button">Manutenção</button>
+</nav>
+</header>
+<main>
+<!-- ============================ LUBRIFICANTES ============================ -->
+<section aria-labelledby="aba-lubrificantes" class="painel-aba" id="lubrificantes" role="tabpanel">
+<p class="frase">O mapa da frota é o mapa do lubrificante.</p>
+<p class="p">Em 2026, de janeiro a outubro, as vendas de lubrificante acabado variam <b class="n" data-field="var_pct" data-fmt="pct" data-src="var_2026" data-where="id=lub_sem_basicos">—</b> sobre o mesmo período de 2025. O óleo de motor varia <b class="n" data-field="var_pct" data-fmt="pct" data-src="var_2026" data-where="id=oleo_motor">—</b> e o óleo de moto, <b class="n" data-field="var_pct" data-fmt="pct" data-src="var_2026" data-where="id=motos_4t">—</b>.</p>
+<p class="subnav"><a href="#resumo">Resumo</a><a href="#ano-2026">2026 até agora</a><a href="#serie">Série 2008–2026</a><a href="#por-veiculo">Por tipo de veículo</a><a href="#por-uf">Por estado</a><a href="#municipios">Municípios</a><a href="#canais">Onde se troca</a><a href="#concessionarias">Concessionárias</a><a href="#metodo">Método e fontes</a></p>
+<div class="kpis" id="resumo">
+<article class="card destaque">
+<div class="bh"><h3>Lubrificante acabado</h3><span class="tag tag-est">Estimativa Castilha</span></div>
+<p class="janela">2026 projetado (jan–out no ritmo do ano)</p>
+<p class="grande"><span class="n" data-field="base" data-src="numero_afiado_2025" data-where="id=acabados_2026_proj">—</span> <span class="un">mi L</span></p>
+<p class="var">Jan–out 2026 vs jan–out 2025: <b class="n" data-field="var_pct" data-fmt="pct" data-src="var_2026" data-where="id=lub_sem_basicos">—</b> <span class="tag tag-pub">ANP</span></p>
+<p class="sub">2025 fechado: <b class="n" data-field="base" data-src="numero_afiado_2025" data-where="id=acabados">—</b> mi L (faixa <span class="n" data-dec="0" data-field="baixo" data-src="numero_afiado_2025" data-where="id=acabados">—</span>–<span class="n" data-dec="0" data-field="alto" data-src="numero_afiado_2025" data-where="id=acabados">—</span>)</p>
+</article>
+<article class="card destaque">
+<div class="bh"><h3>Óleo de motor</h3><span class="tag tag-pub">Dado público</span></div>
+<p class="janela">2026 parcial, jan–out (painel ANP)</p>
+<p class="grande"><span class="n" data-field="v2026" data-src="parcial_2026" data-where="id=oleo_motor">—</span> <span class="un">mi L</span></p>
+<p class="var">vs jan–out 2025: <b class="n" data-field="var_pct" data-fmt="pct" data-src="var_2026" data-where="id=oleo_motor">—</b></p>
+<p class="sub">2025, só frota rodoviária: <b class="n" data-field="base" data-src="numero_afiado_2025" data-where="id=oleo_motor">—</b> mi L <span class="tag tag-est">Estimativa Castilha</span> (modelo até 2025; faixa <span class="n" data-dec="0" data-field="baixo" data-src="numero_afiado_2025" data-where="id=oleo_motor">—</span>–<span class="n" data-dec="0" data-field="alto" data-src="numero_afiado_2025" data-where="id=oleo_motor">—</span>)</p>
+</article>
+<article class="card destaque">
+<div class="bh"><h3>Óleo de moto (4T)</h3><span class="tag tag-pub">Dado público</span></div>
+<p class="janela">2026 parcial, jan–out (painel ANP)</p>
+<p class="grande"><span class="n" data-field="v2026" data-src="parcial_2026" data-where="id=motos_4t">—</span> <span class="un">mi L</span></p>
+<p class="var">vs jan–out 2025: <b class="n" data-field="var_pct" data-fmt="pct" data-src="var_2026" data-where="id=motos_4t">—</b></p>
+<p class="sub">Jan–out 2025: <b class="n" data-field="v2025" data-src="parcial_2026" data-where="id=motos_4t">—</b> mi L. Óleo de motor diesel no mesmo período: <b class="n" data-field="var_pct" data-fmt="pct" data-src="var_2026" data-where="id=diesel_motor">—</b></p>
+</article>
+<article class="card">
+<div class="bh"><h3>Lubrificante por habitante</h3><span class="tag tag-est">Estimativa Castilha</span></div>
+<p class="janela">2025 fechado (população 2026 ainda não publicada)</p>
+<p class="grande"><span class="n" data-dec="2" data-field="base" data-src="numero_afiado_2025" data-where="id=per_capita">—</span> <span class="un">L/hab/ano</span></p>
+<p class="sub">Por mil litros de combustível: <b class="n" data-field="base" data-src="numero_afiado_2025" data-where="id=lub_por_mil_comb_2026">—</b> L em 2026 (estimativa) e <b class="n" data-field="base" data-src="numero_afiado_2025" data-where="id=lub_por_mil_comb_2025">—</b> L em 2025.</p>
+</article>
+<article class="card">
+<div class="bh"><h3>Óleo trocado em concessionárias</h3><span class="tag tag-est">Estimativa Castilha</span></div>
+<p class="janela">2025 (o modelo vai até 2025)</p>
+<p class="grande"><span class="n" data-field="total" data-src="conc_total" data-where="ano=2025">—</span> <span class="un">mi L</span></p>
+<p class="var">vs 2024: <b class="n" data-field="var_pct" data-fmt="pct" data-src="conc_total" data-where="ano=2025">—</b></p>
+<p class="sub">Todos os veículos, cenário médio. Carros e comerciais leves: <b class="n" data-field="y2025" data-src="concessionarias_tipo" data-where="tipo=Carros e comerciais leves">—</b> mi L.</p>
+</article>
+</div>
+<article class="bloco" id="ano-2026">
+<div class="bh"><h2>2026 até outubro, contra o mesmo período de 2025</h2><span class="tag tag-pub">Dado público · ANP</span><span class="tag tag-per">2026 parcial</span></div>
+<p class="p">O total do painel da ANP mal sai do lugar (<b class="n" data-field="var_pct" data-fmt="pct" data-src="var_2026" data-where="id=total_painel">—</b>) porque o óleo básico revendido entre empresas cai. Tirando o básico, o lubrificante acabado varia <b class="n" data-field="var_pct" data-fmt="pct" data-src="var_2026" data-where="id=lub_sem_basicos">—</b>. Moto puxa, diesel e hidráulico freiam.</p>
+<div class="tw"><table aria-label="Vendas por grupo, jan–out 2025 e 2026" class="tabela">
+<thead><tr><th>Grupo de produto (mi L)</th><th class="num">Jan–out 2025</th><th class="num">Jan–out 2026</th><th class="num">Variação</th></tr></thead>
+<tbody id="tb-parcial"></tbody></table></div>
+<div class="grid2"><div><h3 class="sub"><b>Do que é feito o lubrificante acabado</b> — jan–out 2026<b></b></h3><div class="grafico g-pizza"><canvas aria-label="Pizza da composição do lubrificante acabado por grupo de produto, jan a out de 2026" id="ch-pz-parcial" role="img"></canvas></div></div><div><h3 class="sub"><b>Quem cresce e quem cai</b> — jan–out 2026 vs 2025</h3><div class="grafico g-pizza"><canvas aria-label="Barras da variação de vendas por grupo de produto" id="ch-var-grupo" role="img"></canvas></div></div></div>
+<h3 class="sub" id="ano-2026-comb-tit"><b>Combustível no mesmo ano</b> — contexto para o lubrificante por litro de combustível (detalhes na aba Combustíveis)</h3>
+<div class="tw"><table aria-label="Combustíveis 2026 parcial" class="tabela">
+<thead><tr><th>Combustível</th><th class="num">Jan–ago 2026 (mil m³)</th><th class="num">Jan–ago 2026 vs jan–ago 2025</th><th class="num">2025 fechado (mil m³)</th></tr></thead>
+<tbody id="tb-comb"></tbody></table></div>
+<p class="nota">Painel Dinâmico de Lubrificantes da ANP (SIMP), consulta em 25/11/2026; mil m³ = milhões de litros. Combustíveis: síntese ANP de agosto, jan–ago contra jan–ago (mesmos números da aba Combustíveis). Números de 2026 podem ser revistos pela ANP.</p>
+</article>
+<article class="bloco" id="serie">
+<div class="bh"><h2>Mercado aparente, 2008–2026</h2><span class="tag tag-pub">Dado público · ANP, IBGE, Senatran</span><span class="tag tag-per">2026 anualizado</span></div>
+<p class="p">2026 anualizado: <b class="n" data-dec="0" data-field="mercado_aparente" data-src="serie_mercado" data-where="ano=2026">—</b> mi L de mercado aparente, <b class="n" data-fmt="pct" data-src="serie_var_2026">—</b> sobre 2025 fechado. O combustível cresce mais rápido que o óleo: cada mil litros vendidos puxavam <b class="n" data-field="lub_por_mil_l_comb" data-src="serie_mercado" data-where="ano=2008">—</b> L de lubrificante em 2008 e <b class="n" data-field="lub_por_mil_l_comb" data-src="serie_mercado" data-where="ano=2025">—</b> L em 2025.</p>
+<div class="grafico g-alto"><canvas aria-label="Linhas do mercado aparente, vendas de acabado e básico com rerrefino de 2008 a 2026, em milhões de litros" id="ch-serie" role="img"></canvas></div>
+<p class="nota">Milhões de litros. Ponto vazado e tracejado = 2026 anualizado.</p>
+<div class="grid2">
+<div>
+<h3 class="sub"><b>Lubrificante por mil litros de combustível (L)</b> — 2008–2025</h3>
+<div class="grafico g-medio"><canvas aria-label="Litros de lubrificante por mil litros de combustível, 2008 a 2025" id="ch-ratio" role="img"></canvas></div>
+</div>
+<div>
+<h3 class="sub"><b>Índices, 2008 = 100</b> — 2008–2025</h3>
+<div class="grafico g-medio"><canvas aria-label="Índices de lubrificantes, combustíveis, frota e PIB, 2008 igual a 100" id="ch-indices" role="img"></canvas></div>
+</div>
+</div>
+<p class="nota">Lubrificante anda com a economia, não com o emplacamento: para cada 1% de PIB, <b class="n" data-dec="2" data-field="base" data-src="numero_afiado_2025" data-where="id=elasticidade_pib">—</b>% de óleo (2008–2025). Mercado aparente = produção + importação − exportação (básico e acabado, como a ANP publica). 2026 anualizado a partir dos meses publicados; o combustível de 2026 ainda não fecha o ano, por isso a razão vai até 2025.</p>
+</article>
+<article class="bloco" id="por-veiculo">
+<div class="bh"><h2>Óleo de motor por tipo de veículo, 2025</h2><span class="tag tag-est">Estimativa Castilha</span><span class="tag tag-per">modelo até 2025</span></div>
+<p class="p">Óleo de motor da frota rodoviária: <b class="n" data-field="base" data-src="numero_afiado_2025" data-where="id=oleo_motor">—</b> mi L. Moto não é nicho: na base do estudo são <b class="n" data-field="base" data-src="numero_afiado_2025" data-where="id=motos">—</b> mi L, faixa de <b class="n" data-dec="0" data-field="baixo" data-src="numero_afiado_2025" data-where="id=motos">—</b> a <b class="n" data-dec="0" data-field="alto" data-src="numero_afiado_2025" data-where="id=motos">—</b>.</p>
+<div class="grafico g-baixo"><canvas aria-label="Barras de óleo de motor por tipo de veículo em 2025, checagem com combustível e modelo por município" id="ch-grupo" role="img"></canvas></div>
+<div class="grid2"><div><h3 class="sub"><b>Fatia de cada veículo no óleo de motor</b> — 2025<b></b></h3><div class="grafico g-pizza"><canvas aria-label="Pizza do óleo de motor por tipo de veículo" id="ch-pz-grupo" role="img"></canvas></div></div></div>
+<div class="tw"><table aria-label="Óleo de motor por grupo" class="tabela">
+<thead><tr><th>Grupo</th><th class="num">Checagem com combustível (mi L)</th><th class="num">Modelo por município (mi L)</th><th class="num">Frota circulante</th><th class="num">L/veículo/ano (modelo)</th></tr></thead>
+<tbody id="tb-grupo"></tbody></table></div>
+<p class="nota alerta"><b>Calibração de motos em revisão.</b> O modelo por município (estados e municípios abaixo) usa motos = <span class="pend" data-pend="motos_modelo_mi_l">—</span> mi L; a checagem cruzada indica cerca de <span class="pend" data-pend="motos_checagem_mi_l">—</span> mi L. O total de 614,9 mi L não muda: a diferença passa entre motos e carros. Por isso carros aparecem com 358,2 mi L na checagem com combustível e 303,2 no modelo por município (304,5 na série anual usada em concessionárias).</p>
+</article>
+<article class="bloco" id="por-uf">
+<div class="bh"><h2>Óleo de motor por estado</h2><span class="tag tag-est">Estimativa Castilha</span><span class="tag tag-per">frota out/2026 · calibrado em 2025</span></div>
+<p class="p">São Paulo responde por <b class="n" data-field="share_pct" data-src="share_uf" data-where="uf=SP">—</b>% do óleo de motor modelado; os cinco maiores estados, <b class="n" data-src="top5_uf_share">—</b>%.</p>
+<div class="grafico g-uf"><canvas aria-label="Barras empilhadas de óleo de motor por estado e tipo de veículo, em milhões de litros" id="ch-uf" role="img"></canvas></div>
+<div class="grid2"><div><h3 class="sub"><b>Os 6 maiores estados e o resto do Brasil</b></h3><div class="grafico g-pizza"><canvas aria-label="Pizza do óleo de motor por estado" id="ch-pz-uf" role="img"></canvas></div></div></div>
+<p class="nota">Milhões de litros de óleo de motor por ano; no fim da barra, o total e a % do Brasil. Frota registrada Senatran (out/2026) × fator circulante Sindipeças × litros por veículo calibrados no mercado de 2025. Motos em <span class="pend" data-pend="motos_modelo_mi_l">—</span> mi L (calibração em revisão).</p>
+</article>
+<article class="bloco" id="municipios">
+<div class="bh"><h2>Municípios</h2><span class="tag tag-est">Estimativa Castilha</span><span class="tag tag-per">frota out/2026 · calibrado em 2025</span></div>
+<p class="p">Os 5.572 municípios do modelo. Filtre por estado ou por DDD, ou digite o nome da cidade (sem acento funciona) ou o DDD na busca. Clique no título da coluna para ordenar.</p>
+<div class="ctrl">
+<select aria-label="Estado" class="campo" id="lub-uf"></select><select aria-label="DDD" class="campo" id="lub-ddd"></select>
+<input aria-label="Buscar município" autocomplete="off" class="campo busca" id="lub-q" placeholder="Buscar cidade ou DDD (ex.: 11)" type="search"/>
+</div>
+<h3 class="sub" id="ch-top-mun-tit">As 10 maiores</h3><div class="grafico g-top"><canvas aria-label="Barras das 10 maiores cidades do filtro atual" id="ch-top-mun" role="img"></canvas></div>
+<p class="contagem" id="lub-count">—</p>
+<div class="tw"><table aria-label="Óleo de motor por município" class="tabela tabela-mun" id="tab-lub-mun">
+<thead><tr>
+<th class="num ord" data-col="ranking" data-tipo="n">#</th><th class="ord" data-col="municipio" data-tipo="t">Município</th><th class="ord" data-col="uf" data-tipo="t">UF</th><th class="num ord" data-col="ddd" data-tipo="n">DDD</th>
+<th class="num ord" data-col="total_l" data-tipo="n">Total (L/ano)</th><th class="num ord" data-col="leves_l" data-tipo="n">Leves</th><th class="num ord" data-col="motos_l" data-tipo="n">Motos</th><th class="num ord" data-col="caminhoes_l" data-tipo="n">Caminhões</th><th class="num ord" data-col="onibus_l" data-tipo="n">Ônibus</th>
+</tr></thead>
+<tbody></tbody></table></div>
+<div class="paginacao" id="lub-pag"></div>
+<p class="nota">Litros de óleo de motor por ano. Nomes como na base Senatran (sem acento). Ranking nacional pelo total. Motos em <span class="pend" data-pend="motos_modelo_mi_l">—</span> mi L no Brasil (calibração em revisão).</p>
+</article>
+<article class="bloco" id="canais">
+<div class="bh"><h2>Onde o óleo é trocado</h2><span class="tag tag-est">Estimativa Castilha</span><span class="tag tag-per">modelo até 2025</span></div>
+<p class="p">Carros e comerciais leves, 2025: a oficina independente lidera com <b class="n" data-field="oficinas" data-src="canais_leves" data-where="ano=2025">—</b> mi L; a concessionária fica com <b class="n" data-field="concessionarias" data-src="canais_leves" data-where="ano=2025">—</b> mi L.</p>
+<div class="grafico g-baixo"><canvas aria-label="Barras do óleo de motor de carros por canal de troca em 2025" id="ch-canais" role="img"></canvas></div>
+<div class="grid2"><div><h3 class="sub"><b>Fatia de cada canal</b> — carros e comerciais leves, 2025<b></b></h3><div class="grafico g-pizza"><canvas aria-label="Pizza do óleo de motor por canal de troca" id="ch-pz-canais" role="img"></canvas></div></div></div>
+<h3 class="sub"><b>Leves, 2021–2025 (mi L)</b> — concessionária calculada por coortes; o restante pelas participações Ibope 2017</h3>
+<div class="tw"><table aria-label="Canais, leves 2021–2025" class="tabela">
+<thead><tr><th>Ano</th><th class="num">Total</th><th class="num">Oficinas</th><th class="num">Postos</th><th class="num">Autocenter</th><th class="num">Concessionárias</th><th class="num">Faça você mesmo</th><th class="num">Frotas</th></tr></thead>
+<tbody id="tb-canais-leves"></tbody></table></div>
+<h3 class="sub"><b>Todos os grupos, Brasil 2025 (mi L)</b> — participações por hipótese de trabalho</h3>
+<div class="tw"><table aria-label="Canais por grupo, 2025" class="tabela">
+<thead><tr><th>Grupo</th><th class="num">Oficinas</th><th class="num">Postos</th><th class="num">Autocenter</th><th class="num">Concessionárias</th><th class="num">Faça você mesmo</th><th class="num">Frotas próprias</th><th class="num">Total</th></tr></thead>
+<tbody id="tb-canais-grupos"></tbody></table></div>
+<p class="nota alerta">No quadro de todos os grupos a concessionária de leves usa a premissa antiga de 12%; o cálculo por coortes dá 9,6% em 2025 (quadro de leves acima). Motos em <span class="pend" data-pend="motos_modelo_mi_l">—</span> mi L (calibração em revisão). Caminhões e ônibus: frota própria é hipótese, a validar em campo.</p>
+</article>
+<article class="bloco" id="concessionarias">
+<div class="bh"><h2>Concessionárias, 2021–2025</h2><span class="tag tag-est">Estimativa Castilha</span><span class="tag tag-per">modelo até 2025</span></div>
+<p class="p">A concessionária vende o veículo; o óleo fica com quem segura o cliente depois da garantia. Em 2025 a rede trocou <b class="n" data-field="total" data-src="conc_total" data-where="ano=2025">—</b> mi L, contra <b class="n" data-field="total" data-src="conc_total" data-where="ano=2021">—</b> mi L em 2021.</p>
+<div class="grafico g-alto"><canvas aria-label="Colunas empilhadas do óleo trocado em concessionárias por tipo de veículo, 2021 a 2025" id="ch-conc" role="img"></canvas></div>
+<h3 class="sub"><b>2025: faixa e peso no óleo de motor de cada grupo</b></h3>
+<div class="tw"><table aria-label="Concessionárias 2025 por tipo" class="tabela">
+<thead><tr><th>Tipo de veículo</th><th class="num">Baixo (mi L)</th><th class="num">Médio (mi L)</th><th class="num">Alto (mi L)</th><th class="num">Óleo do grupo, modelo por município (mi L)</th><th class="num">% na rede (médio)</th></tr></thead>
+<tbody id="tb-conc"></tbody></table></div>
+<h3 class="sub"><b>Carros por marca, 2025</b> — óleo trocado na rede nos carros em garantia, cenário médio (mi L)</h3>
+<div class="grafico g-marcas"><canvas aria-label="Barras do óleo trocado na rede por marca de carro em 2025" id="ch-marcas" role="img"></canvas></div>
+<p class="nota">Coortes de vendas por marca (Fenabrave) × garantia × revisões; fora da garantia = 5% dos carros de 4 a 8 anos que voltam à rede. Denominador de carros = 304,5 mi L, leitura do modelo por município (motos calibradas em <span class="pend" data-pend="motos_modelo_mi_l">—</span>, em revisão). Pela checagem com combustível, carros = 358,2 mi L (bloco por tipo de veículo); com esse número a rede fica com 8,2% dos carros. Motos sobre 90 mi L (com 145, a parte da rede cai para 4,0%). Tratores e colheitadeiras sem denominador próprio. Os totais por ano são os da planilha; a soma das partes arredondadas pode diferir em 0,1–0,2.</p>
+</article>
+<details class="metodo" id="metodo">
+<summary>Método, definições e fontes</summary>
+<dl>
+<dt>Três tipos de número</dt>
+<dd><b>Dado público</b>: ANP (produção, importação, exportação e vendas de lubrificantes; painel SIMP; combustíveis), IBGE (PIB, população), Senatran (frota). <b>Estimativa Castilha</b>: modelos próprios — número afiado 2025, óleo de motor por veículo, estado e município, canais de troca, concessionárias e reposição de manutenção. Fontes: órgãos de governo (ANP, IBGE, Senatran, EPE) e pesquisas setoriais públicas (Fenabrave, Anfavea, Sindipeças).</dd>
+<dt>Mercado aparente x vendas de acabado</dt>
+<dd>Mercado aparente soma básico e acabado (produção + importação − exportação), como a ANP publica. Vendas de acabado: 2008–2016 pelos relatórios de coleta de óleo usado da ANP; 2020–2023 pela demanda de acabados ANP/IBP; anos vazios sem dado público. O básico com rerrefino entra a partir de 2015 (SIMP); em 2025 duas rerrefinadoras grandes não aparecem no painel.</dd>
+<dt>Número afiado 2025</dt>
+<dd>Acabados perto de 1,5 bilhão de litros, conferido por três caminhos (vendas declaradas, balanço de básicos, combustível). Base de 2025: <span class="pend" data-pend="acabados_2025_mi_l">—</span> mi L. Óleo de motor rodoviário = motor Otto inteiro + caminhões e ônibus do modelo; carros = Otto − motos. Caminhões e ônibus são a parte mais frágil (sem âncora própria).</dd>
+<dt>2026</dt>
+<dd>Parcial = painel ANP até outubro (lubrificantes) e combustível até agosto/setembro, comparados com o mesmo período de 2025. Projetado = jan–out no ritmo do ano; novembro e dezembro costumam ser mais fracos. Anualizado = meses publicados levados ao ano. Estimado (manutenção) = crescimento da frota e do diesel aplicado a 2025. Concessionárias, canais e modelo por veículo vão até 2025.</dd>
+<dt>Modelo por município</dt>
+<dd>Frota registrada Senatran (out/2026) × fator circulante Sindipeças × litros de óleo por veículo/ano, calibrados para somar 614,9 mi L. Registro não é rodagem: metade da frota no papel não passa no posto.</dd>
+<dt>Atualização</dt>
+<dd>Snapshot de <span class="data-atual">—</span>. Os dados são atualizados periodicamente.</dd>
+</dl>
+</details>
+</section>
+<!-- ============================ COMBUSTÍVEIS ============================ -->
+<section aria-labelledby="aba-combustiveis" class="painel-aba" hidden="" id="combustiveis" role="tabpanel">
+<p class="frase">Onde o diesel corre, o óleo vende.</p>
+<p class="p">De janeiro a agosto de 2026 o combustível rodoviário varia <b class="n" data-field="valor" data-fmt="pct" data-src="comb_resumo" data-where="id=var_janago_total">—</b> sobre o mesmo período de 2025: gasolina C <b class="n" data-field="valor" data-fmt="pct" data-src="comb_resumo" data-where="id=var_janago_gasolina">—</b>, etanol <b class="n" data-field="valor" data-fmt="pct" data-src="comb_resumo" data-where="id=var_janago_etanol">—</b>, diesel B <b class="n" data-field="valor" data-fmt="pct" data-src="comb_resumo" data-where="id=var_janago_diesel">—</b>.</p>
+<p class="subnav"><a href="#comb-resumo">Resumo</a><a href="#comb-serie">Série 2008–2026</a><a href="#comb-misturas">Misturas</a><a href="#comb-diesel">Uso do diesel</a><a href="#comb-uf">Por estado</a><a href="#comb-dist">Distribuidoras e postos</a><a href="#comb-mun">Municípios</a><a href="#comb-metodo">Método</a></p>
+<div class="kpis" id="comb-resumo">
+<article class="card destaque">
+<div class="bh"><h3>Total rodoviário</h3><span class="tag tag-pub">Dado público · ANP</span></div>
+<p class="janela">2026 parcial, jan–ago</p>
+<p class="grande"><span class="n" data-dec="0" data-field="total" data-src="comb_serie" data-where="id=2026p">—</span> <span class="un">mil m³</span></p>
+<p class="var">vs jan–ago 2025: <b class="n" data-field="valor" data-fmt="pct" data-src="comb_resumo" data-where="id=var_janago_total">—</b></p>
+<p class="sub">2026 anualizado: <b class="n" data-dec="0" data-field="total" data-src="comb_serie" data-where="id=2026a">—</b> (<b class="n" data-field="var_pct" data-fmt="pct" data-src="comb_var_anual" data-where="produto=total">—</b>). 2025 fechado: <b class="n" data-dec="0" data-field="total" data-src="comb_serie" data-where="id=2025">—</b> mil m³.</p>
+</article>
+<article class="card destaque">
+<div class="bh"><h3>Diesel B</h3><span class="tag tag-pub">Dado público · ANP</span></div>
+<p class="janela">2026 parcial, jan–ago</p>
+<p class="grande"><span class="n" data-dec="0" data-field="diesel" data-src="comb_serie" data-where="id=2026p">—</span> <span class="un">mil m³</span></p>
+<p class="var">vs jan–ago 2025: <b class="n" data-field="valor" data-fmt="pct" data-src="comb_resumo" data-where="id=var_janago_diesel">—</b></p>
+<p class="sub">Anualizado: <b class="n" data-dec="0" data-field="diesel" data-src="comb_serie" data-where="id=2026a">—</b>. 2025: <b class="n" data-dec="0" data-field="diesel" data-src="comb_serie" data-where="id=2025">—</b> mil m³.</p>
+</article>
+<article class="card destaque">
+<div class="bh"><h3>Gasolina C</h3><span class="tag tag-pub">Dado público · ANP</span></div>
+<p class="janela">2026 parcial, jan–ago</p>
+<p class="grande"><span class="n" data-dec="0" data-field="gasolina_c" data-src="comb_serie" data-where="id=2026p">—</span> <span class="un">mil m³</span></p>
+<p class="var">vs jan–ago 2025: <b class="n" data-field="valor" data-fmt="pct" data-src="comb_resumo" data-where="id=var_janago_gasolina">—</b></p>
+<p class="sub">Anualizado: <b class="n" data-dec="0" data-field="gasolina_c" data-src="comb_serie" data-where="id=2026a">—</b>. 2025: <b class="n" data-dec="0" data-field="gasolina_c" data-src="comb_serie" data-where="id=2025">—</b> mil m³.</p>
+</article>
+<article class="card destaque">
+<div class="bh"><h3>Etanol hidratado</h3><span class="tag tag-pub">Dado público · ANP</span></div>
+<p class="janela">2026 parcial, jan–ago</p>
+<p class="grande"><span class="n" data-dec="0" data-field="etanol" data-src="comb_serie" data-where="id=2026p">—</span> <span class="un">mil m³</span></p>
+<p class="var">vs jan–ago 2025: <b class="n" data-field="valor" data-fmt="pct" data-src="comb_resumo" data-where="id=var_janago_etanol">—</b></p>
+<p class="sub">Anualizado: <b class="n" data-dec="0" data-field="etanol" data-src="comb_serie" data-where="id=2026a">—</b>. 2025: <b class="n" data-dec="0" data-field="etanol" data-src="comb_serie" data-where="id=2025">—</b> mil m³.</p>
+</article>
+<article class="card">
+<div class="bh"><h3>Valor de mercado</h3><span class="tag tag-est">Estimativa Castilha</span></div>
+<p class="janela">2025 (volume ANP × preço médio ANP)</p>
+<p class="grande"><span class="un">R$</span> <span class="n" data-field="valor" data-src="comb_resumo" data-where="id=valor_total">—</span> <span class="un">bi</span></p>
+<p class="sub">Diesel R$ <b class="n" data-field="valor" data-src="comb_resumo" data-where="id=valor_diesel">—</b> bi, gasolina R$ <b class="n" data-field="valor" data-src="comb_resumo" data-where="id=valor_gasolina">—</b> bi, etanol R$ <b class="n" data-field="valor" data-src="comb_resumo" data-where="id=valor_etanol">—</b> bi (preço do etanol é premissa).</p>
+</article>
+</div>
+<article class="bloco" id="comb-serie">
+<div class="bh"><h2>Vendas, 2008–2026</h2><span class="tag tag-pub">Dado público · ANP</span><span class="tag tag-per">2026 anualizado</span></div>
+<div class="grafico g-alto"><canvas aria-label="Linhas das vendas de diesel B, gasolina C e etanol hidratado de 2008 a 2026, em milhões de metros cúbicos" id="ch-comb-serie" role="img"></canvas></div>
+<div class="grid2"><div><h3 class="sub"><b>Mix de combustíveis</b> — 2025<b></b></h3><div class="grafico g-pizza"><canvas aria-label="Pizza das vendas de diesel, gasolina e etanol em 2025" id="ch-pz-comb" role="img"></canvas></div></div></div>
+<p class="nota">Eixo em milhões de m³ por ano (1 milhão de m³ = 1 bilhão de litros). Ponto vazado e tracejado = 2026 anualizado (2025 × crescimento de jan–ago de cada produto).</p>
+<h3 class="sub"><b>Etanol no ciclo Otto, em gasolina-equivalente</b> — 2008–2025</h3>
+<div class="grafico g-medio"><canvas aria-label="Participação do etanol no ciclo Otto em gasolina-equivalente, 2008 a 2025" id="ch-comb-etanol" role="img"></canvas></div>
+<p class="nota">Em 2025: <b class="n" data-field="valor" data-src="comb_resumo" data-where="id=etanol_otto_geq">—</b>% em gasolina-equivalente e <b class="n" data-field="valor" data-src="comb_resumo" data-where="id=etanol_otto_litros">—</b>% em litros. Cálculo sobre dados ANP.</p>
+</article>
+<div class="grid2">
+<article class="bloco" id="comb-misturas">
+<div class="bh"><h2>Misturas obrigatórias</h2><span class="tag tag-pub">Dado público · CNPE/ANP</span></div>
+<p class="p">Média de 2025: <b class="n" data-dec="2" data-field="valor" data-src="comb_resumo" data-where="id=mistura_anidro">—</b>% de anidro na gasolina C e <b class="n" data-dec="2" data-field="valor" data-src="comb_resumo" data-where="id=mistura_biodiesel">—</b>% de biodiesel no diesel B.</p>
+<div class="tw"><table aria-label="Misturas obrigatórias" class="tabela">
+<thead><tr><th>Produto</th><th>Mistura</th><th class="num">Teor</th><th>Vigência</th></tr></thead>
+<tbody id="tb-comb-misturas"></tbody></table></div>
+<p class="nota">Aumento para B16 em 2026 não confirmado pelo CNPE.</p>
+</article>
+<article class="bloco" id="comb-diesel">
+<div class="bh"><h2>Para onde vai o diesel</h2><span class="tag tag-pub">Dado público · EPE</span><span class="tag tag-per">ano-base 2023</span></div>
+<p class="p">Transporte rodoviário fica com <b class="n" data-dec="0" data-field="valor" data-src="comb_resumo" data-where="id=diesel_rodoviario">—</b>% e a agropecuária com <b class="n" data-dec="0" data-field="valor" data-src="comb_resumo" data-where="id=diesel_agro">—</b>%.</p>
+<div class="grafico g-baixo"><canvas aria-label="Barras da participação de cada setor no consumo de diesel, 2023" id="ch-comb-usos" role="img"></canvas></div>
+</article>
+</div>
+<article class="bloco" id="comb-uf">
+<div class="bh"><h2>Por estado, 2025</h2><span class="tag tag-pub">Volumes: ANP</span><span class="tag tag-est">Fatores e valor: Estimativa Castilha</span></div>
+<div class="grafico g-uf"><canvas aria-label="Barras empilhadas das vendas de combustíveis por estado em 2025, em mil metros cúbicos" id="ch-comb-uf" role="img"></canvas></div>
+<div class="tw"><table aria-label="Combustíveis por estado" class="tabela">
+<thead><tr><th>UF</th><th class="num">Total (mil m³)</th><th class="num">Diesel B</th><th class="num">Gasolina C</th><th class="num">Etanol</th><th class="num">Valor (R$ bi)</th><th class="num">Fator Otto</th><th class="num">Fator diesel</th></tr></thead>
+<tbody id="tb-comb-uf"></tbody></table></div>
+<p class="nota">Fator = venda ANP ÷ consumo explicado pela frota da UF. Brasil: <b class="n" data-dec="2" data-field="valor" data-src="comb_resumo" data-where="id=fator_otto">—</b> no ciclo Otto e <b class="n" data-dec="2" data-field="valor" data-src="comb_resumo" data-where="id=fator_diesel">—</b> no diesel rodoviário. Acima de 1, a UF vende mais do que a própria frota explica (corredor, agro, frota sem registro local); abaixo de 1, a frota registrada ali abastece fora.</p>
+</article>
+<article class="bloco" id="comb-dist">
+<div class="bh"><h2>Distribuidoras e postos, 2025</h2><span class="tag tag-pub">Dado público · ANP</span></div>
+<p class="p">As três maiores ficam com <b class="n" data-dec="1" data-field="valor" data-src="comb_resumo" data-where="id=top3_diesel">—</b>% do diesel e <b class="n" data-dec="1" data-field="valor" data-src="comb_resumo" data-where="id=top3_gasolina">—</b>% da gasolina. São <b class="n" data-dec="0" data-field="valor" data-src="comb_resumo" data-where="id=postos">—</b> postos, <b class="n" data-dec="1" data-field="valor" data-src="comb_resumo" data-where="id=bandeira_branca">—</b>% de bandeira branca, e <b class="n" data-dec="0" data-field="valor" data-src="comb_resumo" data-where="id=trr">—</b> bases de TRR.</p>
+<div class="grid2">
+<div><h3 class="sub"><b>Diesel B</b> — participação (%)</h3><div class="grafico g-baixo"><canvas aria-label="Participação de mercado das distribuidoras em diesel B, 2025" id="ch-comb-dist-diesel" role="img"></canvas></div></div>
+<div><h3 class="sub"><b>Gasolina C</b> — participação (%)</h3><div class="grafico g-baixo"><canvas aria-label="Participação de mercado das distribuidoras em gasolina C, 2025" id="ch-comb-dist-gas" role="img"></canvas></div></div>
+</div>
+<h3 class="sub"><b>Postos por bandeira</b> — % dos postos revendedores</h3>
+<div class="grafico g-baixo"><canvas aria-label="Participação dos postos revendedores por bandeira, 2025" id="ch-comb-bandeiras" role="img"></canvas></div>
+</article>
+<article class="bloco" id="comb-mun">
+<div class="bh"><h2>Municípios: potencial de consumo</h2><span class="tag tag-est">Estimativa Castilha</span><span class="tag tag-per">2025 · m³/ano</span></div>
+<p class="p">Potencial = o que a frota de cada cidade deveria consumir, calibrado pela venda ANP do estado. Quando a base de vendas da ANP por município for liberada, a coluna Realizado entra ao lado e a diferença mostra quem <b>atrai</b> consumo (rodovia, polo, agro) e quem <b>perde</b> para a vizinha.</p>
+<div class="ctrl">
+<select aria-label="Estado" class="campo" id="comb-uf-sel"></select><select aria-label="DDD" class="campo" id="comb-ddd"></select>
+<input aria-label="Buscar município" autocomplete="off" class="campo busca" id="comb-q" placeholder="Buscar cidade ou DDD (ex.: 11)" type="search"/>
+</div>
+<h3 class="sub" id="ch-top-comb-tit">As 10 maiores</h3><div class="grafico g-top"><canvas aria-label="Barras das 10 maiores cidades do filtro atual" id="ch-top-comb" role="img"></canvas></div>
+<p class="contagem" id="comb-count">—</p>
+<div class="tw"><table aria-label="Potencial de combustíveis por município" class="tabela tabela-mun" id="tab-comb-mun">
+<thead><tr>
+<th class="num ord" data-col="ranking" data-tipo="n">#</th><th class="ord" data-col="municipio" data-tipo="t">Município</th><th class="ord" data-col="uf" data-tipo="t">UF</th><th class="num ord" data-col="ddd" data-tipo="n">DDD</th>
+<th class="num ord" data-col="gasolina" data-tipo="n">Gasolina C</th><th class="num ord" data-col="etanol" data-tipo="n">Etanol</th><th class="num ord" data-col="diesel" data-tipo="n">Diesel</th><th class="num ord" data-col="total" data-tipo="n">Potencial total</th><th class="num ord" data-col="valor_rs_mi" data-tipo="n">R$ mi</th>
+<th class="num">Realizado ANP <span class="tag tag-per">aguardando liberação da base ANP</span></th><th class="num">Atrai / perde consumo</th>
+</tr></thead>
+<tbody></tbody></table></div>
+<div class="paginacao" id="comb-pag"></div>
+</article>
+<details class="metodo" id="comb-metodo">
+<summary>Método dos combustíveis</summary>
+<dl>
+<dt>Volumes</dt>
+<dd>Vendas das distribuidoras ao mercado (ANP), não consumo final. 2008–2015 da série usada em lubrificantes; 2016–2025 Anuário ANP 2026; 2026 síntese ANP de agosto (jan–ago). Anualizado = 2025 × crescimento de jan–ago, produto a produto.</dd>
+<dt>Potencial por município</dt>
+<dd>Frota circulante (Senatran × fator de circulação) × km por ano ÷ km por litro, calibrado por UF para bater com a venda ANP do estado. O diesel segue o endereço de registro do caminhão: capitais e sedes de transportadoras ficam infladas, e o realizado ANP vai mostrar isso.</dd>
+<dt>Valor de mercado</dt>
+<dd>Volume × preço médio anual ANP (média simples das UFs). Etanol a R$ 4,30 por litro, premissa entre levantamentos semanais da ANP.</dd>
+<dt>Usos do diesel</dt>
+<dd>EPE, Balanço Energético Nacional ano-base 2023; soma 100,4% por arredondamento da fonte.</dd>
+</dl>
+</details>
+</section>
+<!-- ============================ MANUTENÇÃO ============================ -->
+<section aria-labelledby="aba-manutencao" class="painel-aba" hidden="" id="manutencao" role="tabpanel">
+<p class="frase">Quem troca o óleo leva o filtro junto.</p>
+<p class="p">Filtros, fluidos, Arla 32 e aditivos de reposição somam R$ <b class="n" data-dec="0" data-field="rs_mi_2026_est" data-src="manutencao_produtos" data-where="produto=Total geral">—</b> mi em 2026 (estimado, reais de 2025), <b class="n" data-fmt="pct" data-src="manut_var_2026">—</b> sobre 2025. É uma conta de premissas com faixa larga: em 2025, de R$ <b class="n" data-dec="0" data-field="rs_mi_baixo" data-src="manutencao_produtos" data-where="produto=Total geral">—</b> mi a R$ <b class="n" data-dec="0" data-field="rs_mi_alto" data-src="manutencao_produtos" data-where="produto=Total geral">—</b> mi.</p>
+<div class="kpis" id="manut-resumo">
+<article class="card destaque">
+<div class="bh"><h3>Reposição de manutenção</h3><span class="tag tag-est">Estimativa Castilha</span></div>
+<p class="janela">2026 estimado (reais de 2025)</p>
+<p class="grande"><span class="un">R$</span> <span class="n" data-dec="0" data-field="rs_mi_2026_est" data-src="manutencao_produtos" data-where="produto=Total geral">—</span> <span class="un">mi</span></p>
+<p class="var">vs 2025: <b class="n" data-fmt="pct" data-src="manut_var_2026">—</b></p>
+<p class="sub">2025 médio: R$ <b class="n" data-dec="0" data-field="rs_mi_2025" data-src="manutencao_produtos" data-where="produto=Total geral">—</b> mi. Confiança: <b class="n" data-field="confianca" data-fmt="txt" data-src="manutencao_produtos" data-where="produto=Total geral">—</b>.</p>
+</article>
+<article class="card destaque">
+<div class="bh"><h3>Filtros</h3><span class="tag tag-est">Estimativa Castilha</span></div>
+<p class="janela">2025 médio (óleo, ar, combustível, cabine)</p>
+<p class="grande"><span class="n" data-field="volume_2025" data-src="manutencao_familias" data-where="familia=Filtros">—</span> <span class="un">mi unidades</span></p>
+<p class="sub">R$ <b class="n" data-dec="0" data-field="rs_mi_2025" data-src="manutencao_familias" data-where="familia=Filtros">—</b> mi no balcão; 2026 estimado: <b class="n" data-field="volume_2026_est" data-src="manutencao_familias" data-where="familia=Filtros">—</b> mi unidades.</p>
+</article>
+<article class="card destaque">
+<div class="bh"><h3>Arla 32</h3><span class="tag tag-est">Estimativa Castilha</span></div>
+<p class="janela">2025 médio (caminhões e ônibus P7/P8 com SCR)</p>
+<p class="grande"><span class="n" data-field="volume_2025" data-src="manutencao_produtos" data-where="produto=Arla 32">—</span> <span class="un">mi L</span></p>
+<p class="sub">R$ <b class="n" data-dec="0" data-field="rs_mi_2025" data-src="manutencao_produtos" data-where="produto=Arla 32">—</b> mi; 2026 estimado: <b class="n" data-field="volume_2026_est" data-src="manutencao_produtos" data-where="produto=Arla 32">—</b> mi L.</p>
+</article>
+<article class="card">
+<div class="bh"><h3>Fluidos</h3><span class="tag tag-est">Estimativa Castilha</span></div>
+<p class="janela">2025 médio, milhões de litros</p>
+<p class="sub">Arrefecimento: <b class="n" data-field="volume_2025" data-src="manutencao_produtos" data-where="produto=Fluido de arrefecimento">—</b><br/>Câmbio e transmissão: <b class="n" data-field="volume_2025" data-src="manutencao_familias" data-where="familia=Câmbio e transmissão">—</b><br/>Fluido de freio: <b class="n" data-field="volume_2025" data-src="manutencao_produtos" data-where="produto=Fluido de freio">—</b><br/>Aditivo de combustível: <b class="n" data-field="volume_2025" data-src="manutencao_produtos" data-where="produto=Aditivo de combustível">—</b> (confiança muito baixa)</p>
+</article>
+</div>
+<article class="bloco" id="manut-produtos">
+<div class="bh"><h2>Quanto vale cada produto, 2025</h2><span class="tag tag-est">Estimativa Castilha</span><span class="tag tag-per">2025 médio · faixa baixo–alto</span></div>
+<p class="p">Carro elétrico não troca óleo, mas troca fluido de freio, de arrefecimento e filtro de cabine: a eletrificação acrescenta. A barra laranja é o cenário médio em R$ mi; a barra fina cinza vai do cenário baixo ao alto. Passe o mouse (ou toque) para ver o grau de confiança.</p>
+<div class="grafico g-manut"><canvas aria-label="Barras do valor de cada produto de manutenção em 2025, com a faixa do cenário baixo ao alto" id="ch-manut" role="img"></canvas></div>
+<div class="grid2"><div><h3 class="sub"><b>Onde está o dinheiro da reposição</b> — 2025<b></b></h3><div class="grafico g-pizza"><canvas aria-label="Pizza do valor de reposição por produto" id="ch-pz-manut" role="img"></canvas></div></div></div>
+<div class="tw"><table aria-label="Reposição de manutenção por produto" class="tabela">
+<thead><tr><th>Produto</th><th class="num">Volume 2025</th><th>Unidade</th><th class="num">R$ mi 2025</th><th class="num">Baixo</th><th class="num">Alto</th><th>Confiança</th><th class="num">Volume 2026 est.</th><th class="num">R$ mi 2026 est.</th></tr></thead>
+<tbody id="tb-manut"></tbody></table></div>
+</article>
+<article class="bloco" id="manut-grupos">
+<div class="bh"><h2>Por tipo de veículo</h2><span class="tag tag-est">Estimativa Castilha</span><span class="tag tag-per">2025 médio · 2026 estimado</span></div>
+<div class="tw"><table aria-label="Reposição de manutenção por produto e veículo" class="tabela">
+<thead><tr><th>Produto</th><th>Veículo</th><th class="num">Volume 2025</th><th>Unidade</th><th class="num">R$ mi 2025</th><th class="num">Baixo</th><th class="num">Alto</th><th>Confiança</th><th class="num">R$ mi 2026 est.</th></tr></thead>
+<tbody id="tb-manut-det"></tbody></table></div>
+</article>
+<article class="bloco breve" id="pneus">
+<div class="bh"><h2>Pneus</h2><span class="tag tag-breve">em breve</span></div>
+<p class="p">Reposição de pneus por tipo de veículo entra na próxima atualização.</p>
+</article>
+<p class="nota">Valores a preço de balcão, só peça e fluido, sem mão de obra. Faixa = todas as premissas baixas contra todas as altas. 2026 estimado pelo crescimento da frota por grupo e pelo diesel de jan–ago/2026, em reais de 2025. O que mais pesa: Arla por litro de diesel (3–8%), quantos fazem a troca no prazo (filtros de ar e cabine, arrefecimento, freio) e preços de pesados e a granel, sem fonte aberta.</p>
+</section>
+</main>
+<footer class="rodape">
+<p><b>Painel do Castilha</b> · dados públicos ANP, IBGE, Senatran, Fenabrave, Anfavea, EPE e estimativas próprias</p>
+<p>Contato: <a class="contato-mail" href="#">castilha@asap-deal.com</a> · <span class="site-url">painel.asap-deal.com</span> · Conteúdo exclusivo para assinantes, uso pessoal.</p>
+</footer>
+</div>
+<script src="dados.js"></script>
+<script src="../vendor/chart.umd.min.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
