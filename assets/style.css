@@ -168,3 +168,5 @@ main{display:block}
 .botao-sec:disabled{opacity:.4;cursor:default}
 .botao-sec:hover:not(:disabled){background:var(--navy);color:#fff}
 .tabela-lista td{vertical-align:top}
+.mp-uf{stroke-width:1.2}
+#mapa-voltar{align-self:flex-start}

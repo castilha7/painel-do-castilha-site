@@ -216,35 +216,38 @@
 </section>
 <section aria-labelledby="aba-mapa" class="painel-aba" hidden="" id="mapa" role="tabpanel">
 <article class="bloco" id="mapa-sp">
-<div class="bh"><h2>Onde está o cliente — São Paulo</h2><span class="tag tag-pub">Dado público · ANP, Receita Federal, IBGE</span></div>
-<p class="p">Todo posto, oficina, distribuidor, frota e indústria ativos no estado, município por município. Escolha o segmento, veja onde ele se concentra e clique no mapa para descer até a cidade.</p>
+<div class="bh"><h2 id="mapa-titulo">Onde está o cliente — Brasil</h2><span class="tag tag-pub">Dado público · ANP, Receita Federal, IBGE</span></div>
+<p class="p">Todo posto, oficina, distribuidor, frota e indústria ativos no Brasil. Escolha o segmento, veja em que estado ele se concentra e toque no mapa para descer até o município.</p>
 <p class="frase">Onde está, quanto consome e quem fornece. O resto é achismo.</p>
 <div class="kpis">
-<div class="card destaque"><h3>Postos de combustível</h3><p class="grande"><span id="mk-postos">—</span></p><p class="sub">cadastro ANP</p></div>
+<div class="card destaque"><h3>Postos de combustível</h3><p class="grande"><span id="mk-postos">—</span></p><p class="sub">Brasil, cadastro ANP</p></div>
 <div class="card"><h3>Oficinas e troca de óleo</h3><p class="grande"><span id="mk-oficinas">—</span></p><p class="sub">carros e motos, sem MEI</p></div>
 <div class="card"><h3>Indústrias</h3><p class="grande"><span id="mk-industrias">—</span></p><p class="sub">pequeno porte para cima</p></div>
 <div class="card"><h3>Total mapeado</h3><p class="grande"><span id="mk-total">—</span></p><p class="sub">todos os segmentos</p></div>
 </div>
 <div class="mapa-filtros">
+<select aria-label="Estado" class="campo" id="mapa-uf"></select>
 <select aria-label="Segmento" class="campo" id="mapa-grupo"></select>
 <select aria-label="Tipo dentro do segmento" class="campo" id="mapa-sub"></select>
 
 </div>
 <p class="contagem" id="mapa-total">Carregando o mapa…</p>
 <p class="mapa-sel" id="mapa-sel">Clique num município para ver as empresas dele.</p>
+<button class="botao-sec" hidden="" id="mapa-voltar" type="button">← Voltar ao Brasil</button>
 <div class="mapa-box" id="mapa-svg"></div>
 <div class="mapa-legenda" id="mapa-legenda"></div>
 </article>
 <div class="grid2">
-<article class="bloco"><div class="bh"><h2>Por mesorregião</h2></div>
-<div class="tw"><table aria-label="Empresas por mesorregião" class="tabela"><thead><tr><th>Mesorregião</th><th class="num">No filtro</th><th class="num">% de SP</th></tr></thead><tbody id="tb-meso"></tbody></table></div></article>
-<article class="bloco"><div class="bh"><h2>As 15 maiores cidades</h2></div>
+<article class="bloco"><div class="bh"><h2 id="mapa-tit-reg">Por estado</h2></div>
+<div class="tw"><table aria-label="Empresas por região" class="tabela"><thead><tr><th id="mapa-th-reg">Estado</th><th class="num">No filtro</th><th class="num" id="mapa-th-pct">% do Brasil</th></tr></thead><tbody id="tb-meso"></tbody></table></div></article>
+<article class="bloco"><div class="bh"><h2 id="mapa-tit-top">As 15 maiores cidades do Brasil</h2></div>
 <div class="tw"><table aria-label="Cidades com mais empresas no filtro" class="tabela"><thead><tr><th class="num">#</th><th>Município</th><th>Mesorregião</th><th class="num">No filtro</th></tr></thead><tbody id="tb-top-mun"></tbody></table></div></article>
 </div>
 <article class="bloco" id="mapa-lista">
 <div class="bh"><h2>Lista de empresas</h2><span class="tag tag-pub">Dado público · Receita Federal e ANP</span></div>
-<p class="p">A lista segue o segmento escolhido acima. Clique num município no mapa para ficar só com ele.</p>
+<p class="p">A lista segue o segmento escolhido acima e abre por mesorregião. Toque num município no mapa para ficar só com ele.</p>
 <div class="mapa-filtros">
+<select aria-label="Estado da lista" class="campo" id="lista-uf"></select>
 <select aria-label="Mesorregião" class="campo" id="lista-meso"></select>
 <select aria-label="Porte" class="campo" id="lista-porte"><option value="">Todos os portes</option><option>Microempresa</option><option>Pequeno porte</option><option>Média e grande</option><option>Não informado</option></select>
 <input aria-label="Buscar empresa" autocomplete="off" class="campo busca" id="lista-q" placeholder="Buscar por nome" type="search"/>
@@ -255,7 +258,7 @@
 <p class="nota">Só empresas com CNPJ ativo. O botão exporta até 500 empresas por vez. CNPJ, endereço completo, telefone e e-mail ficam no plano Corporate.</p>
 </article>
 <article class="bloco upsell"><p class="eyebrow">Plano Corporate</p><h2>Do mapa direto para o seu CRM</h2><p class="p">No Corporate a lista vem com CNPJ, endereço, telefone e e-mail, exporta inteira e o mapa mostra quanto óleo de motor cada cidade consome.</p><p class="frase">Quem tem o número, tem a conversa.</p><a class="botao upgrade" href="#" rel="noopener" target="_top">Quero o plano Corporate</a></article>
-<p class="nota">Postos: cadastro de revendedores varejistas da ANP. Demais segmentos: CNPJ ativo na Receita Federal pela atividade principal (CNAE) do estabelecimento. MEI, empresário individual e produtor rural pessoa física ficam fora, no mapa e na lista, porque o cadastro deles é de pessoa física (no mapa de postos vale o cadastro completo da ANP); indústria e agropecuária entram a partir do pequeno porte. Limites de municípios e mesorregiões: IBGE. Atualizado em <span class="mapa-data">—</span>. Começamos por São Paulo; os outros estados entram nas próximas atualizações.</p>
+<p class="nota">Postos: cadastro de revendedores varejistas da ANP. Demais segmentos: CNPJ ativo na Receita Federal pela atividade principal (CNAE) do estabelecimento. MEI, empresário individual e produtor rural pessoa física ficam fora, no mapa e na lista, porque o cadastro deles é de pessoa física (no mapa de postos vale o cadastro completo da ANP); indústria e agropecuária entram a partir do pequeno porte. Limites de municípios e mesorregiões: IBGE. Atualizado em <span class="mapa-data">—</span>. Atualização mensal.</p>
 </section>
 </main>
 <footer class="rodape">
