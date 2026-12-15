@@ -145,3 +145,26 @@ main{display:block}
 .upsell{border:2px dashed var(--laranja,#E07A1F);background:#FFF8F1;text-align:left}
 .upsell .eyebrow{color:var(--laranja,#E07A1F);font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.06em;margin:0 0 4px}
 .upsell .botao{display:inline-block;width:auto;max-width:max-content;margin-top:8px}
+
+/* Aba "Onde está o cliente" */
+.mapa-filtros{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mapa-filtros .campo{flex:1 1 200px}
+.mapa-box{position:relative;width:100%;background:#FAFBFC;border:1px solid var(--linha);border-radius:var(--raio);padding:8px}
+.mapa-box svg{display:block;width:100%;height:auto}
+.mp-mun{stroke:#fff;stroke-width:.35;cursor:pointer;transition:fill .2s}
+.mp-mun:hover{stroke:var(--laranja);stroke-width:1.4}
+.mp-mun.mp-sel{stroke:var(--laranja);stroke-width:2.2}
+.mp-meso{fill:none;stroke:var(--navy);stroke-width:1;pointer-events:none;opacity:.55}
+.mp-tip{position:absolute;pointer-events:none;background:var(--navy);color:#fff;border-radius:8px;padding:7px 10px;font-size:var(--fs-cap);display:flex;flex-direction:column;gap:1px;box-shadow:var(--sombra);max-width:200px;z-index:2}
+.mp-tip span{color:#C9D4E3}
+.mapa-legenda{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:var(--fs-cap);color:var(--texto-2);align-items:center}
+.mp-leg-it{display:inline-flex;align-items:center;gap:6px}
+.mp-leg-it i{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid var(--linha)}
+.mp-leg-un{font-style:italic}
+.mapa-sel{margin:0;font-size:var(--fs-cap);color:var(--laranja-esc);font-weight:600}
+.lista-razao{display:block;color:var(--texto-2);font-size:.75rem}
+.lista-acoes{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.botao-sec{font:inherit;font-weight:600;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:8px;padding:8px 14px;cursor:pointer}
+.botao-sec:disabled{opacity:.4;cursor:default}
+.botao-sec:hover:not(:disabled){background:var(--navy);color:#fff}
+.tabela-lista td{vertical-align:top}

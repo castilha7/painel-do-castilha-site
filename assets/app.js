@@ -579,6 +579,7 @@
     if (!document.getElementById(id)) id = 'lubrificantes';
     document.querySelectorAll('.aba').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.aba === id)); });
     document.querySelectorAll('.painel-aba').forEach(function (s) { s.hidden = s.id !== id; });
+    if (id === 'mapa' && window.__abrirMapa) window.__abrirMapa();
     if (temChart && !desenhadas[id] && graficos[id]) {
       desenhadas[id] = true;
       try { graficos[id](); } catch (e) { console.error('Erro ao desenhar gráficos de ' + id, e); }
@@ -589,7 +590,7 @@
   document.querySelectorAll('.aba').forEach(function (b) {
     b.addEventListener('click', function () { abrir(b.dataset.aba, false); try { history.replaceState(null, '', '#' + b.dataset.aba); } catch (e) { /* file:// */ } });
   });
-  var abas = ['lubrificantes', 'combustiveis', 'manutencao'];
+  var abas = ['lubrificantes', 'combustiveis', 'manutencao', 'mapa'];
   var hash = (location.hash || '').slice(1);
   if (abas.indexOf(hash) < 0) {
     // âncora interna (#municipios etc.): abre a aba que contém o bloco
